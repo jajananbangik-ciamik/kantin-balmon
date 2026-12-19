@@ -68,7 +68,7 @@ strong { font-weight: 800; }
 .site-shell { min-height: 100vh; overflow: hidden; }
 
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-.brand__mark { width: 44px; height: 44px; border-radius: 14px; box-shadow: 0 6px 14px rgba(31, 111, 77, .2); }
+.brand__mark { width: 46px; height: 46px; border-radius: 12px; object-fit: contain; background: #fff; box-shadow: 0 4px 12px rgba(31, 51, 44, .1); }
 .brand__copy { display: flex; flex-direction: column; line-height: 1; }
 .brand__copy strong { color: var(--ink); font-size: 1.02rem; font-weight: 900; }
 .brand__copy span { margin-top: 4px; color: #6b8a7b; font-size: .64rem; font-weight: 700; letter-spacing: .08em; }
@@ -448,7 +448,7 @@ select { appearance: auto; }
 
 .site-footer { margin-top: 50px; padding: 54px 0 20px; color: #dbe3eb; background: #354052; }
 .site-footer .brand__copy strong { color: #fff; }
-.site-footer .brand__copy span { color: #f5a7bb; }
+.site-footer .brand__copy span { color: #9fcfb8; }
 .site-footer p { max-width: 290px; margin-top: 16px; color: #aeb8c7; font-size: .78rem; }
 .site-footer h2 { margin-bottom: 13px; color: #fff; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
 .site-footer__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 50px; padding-bottom: 45px; }
