@@ -238,11 +238,6 @@ function updateOrderStatus_(payload, actor) {
       throw new Error('Perubahan status pesanan tidak valid.')
     }
     const note = cleanText_(payload.note, 1000)
-    const courier = cleanText_(payload.courier, 100)
-    const trackingNumber = cleanText_(payload.trackingNumber, 100)
-    if (nextStatus === ORDER_STATUS.shipped && !courier) {
-      throw new Error('Kurir wajib diisi sebelum pesanan ditandai dikirim.')
-    }
     if (nextStatus === ORDER_STATUS.cancelled && asBoolean_(order.stockDeducted)) {
       const details = readRows_(SHEET_NAMES.orderDetails).filter((detail) => String(detail.orderId) === orderId)
       restoreStock_(details)
@@ -253,8 +248,6 @@ function updateOrderStatus_(payload, actor) {
       ...order,
       status: nextStatus,
       adminNotes: note || order.adminNotes,
-      courier: courier || order.courier,
-      trackingNumber: trackingNumber || order.trackingNumber,
       updatedAt: now,
     }
     if (nextStatus === ORDER_STATUS.paid) {

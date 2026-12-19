@@ -14,7 +14,7 @@ const statusOptions: Array<{ value: string; label: string }> = [
   { value: 'MENUNGGU_PEMBAYARAN', label: 'Menunggu pembayaran' },
   { value: 'TERBAYAR', label: 'Sudah dibayar' },
   { value: 'DIPESAN', label: 'Disiapkan' },
-  { value: 'SELESAI', label: 'Selesai' },
+  { value: 'SELESAI', label: 'Selesai / diambil' },
   { value: 'DIBATALKAN', label: 'Dibatalkan' },
 ]
 
@@ -64,7 +64,7 @@ export function AdminOrdersPage() {
     setSaving(true)
     setError('')
     try {
-      const updated = await adminPost<AdminOrder>(session.sessionToken, 'updateOrderStatus', { id: selected.id, status: nextStatus, note, courier: '', trackingNumber: '' })
+      const updated = await adminPost<AdminOrder>(session.sessionToken, 'updateOrderStatus', { id: selected.id, status: nextStatus, note })
       setSelected(updated)
       setNote('')
       await load()
@@ -81,7 +81,7 @@ export function AdminOrdersPage() {
 
   return (
     <div className="admin-page">
-      <header className="admin-page__header"><div><p className="eyebrow">Verifikasi & ambil pesanan</p><h1>Pesanan</h1><p>Konfirmasi pembayaran QRIS, lalu tandai saat pesanan diambil.</p></div><button className="button button--soft" type="button" onClick={() => void load()}><RefreshCw aria-hidden="true" /> Perbarui</button></header>
+      <header className="admin-page__header"><div><p className="eyebrow">Verifikasi & ambil pesanan</p><h1>Pesanan</h1><p>Cek pembayaran QRIS, lalu tandai saat pesanan sudah disiapkan / diambil.</p></div><button className="button button--soft" type="button" onClick={() => void load()}><RefreshCw aria-hidden="true" /> Perbarui</button></header>
       <ErrorNotice message={error} />
       <form className="admin-filter-bar" onSubmit={search}><label className="search-field"><Search aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari kode atau nama pembeli" /></label><label className="field field--compact"><span><Filter aria-hidden="true" /> Status</span><select value={status} onChange={(event) => setStatus(event.target.value)}>{statusOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label><button className="button button--primary" type="submit">Terapkan</button></form>
 
@@ -103,7 +103,7 @@ export function AdminOrdersPage() {
             <label className="field"><span>Catatan admin <small>Opsional</small></span><textarea rows={2} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Catatan internal" /></label>
             <div className="order-admin-actions__buttons">
               {selected.status === 'MENUNGGU_PEMBAYARAN' && <button className="button button--primary" type="button" disabled={saving} onClick={() => void updateStatus('TERBAYAR')}><CheckCircle2 aria-hidden="true" /> Verifikasi pembayaran</button>}
-              {(selected.status === 'TERBAYAR' || selected.status === 'DIPESAN') && <button className="button button--primary" type="button" disabled={saving} onClick={() => void updateStatus('SELESAI')}><CheckCircle2 aria-hidden="true" /> Tandai selesai / sudah diambil</button>}
+              {(selected.status === 'TERBAYAR' || selected.status === 'DIPESAN') && <button className="button button--primary" type="button" disabled={saving} onClick={() => void updateStatus('SELESAI')}><CheckCircle2 aria-hidden="true" /> Tandai sudah diambil / selesai</button>}
               <button className="button button--danger-soft" type="button" disabled={saving} onClick={() => void updateStatus('DIBATALKAN')}><XCircle aria-hidden="true" /> Batalkan</button>
             </div>
           </div>}

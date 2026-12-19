@@ -74,7 +74,7 @@ function seedButet_() {
 
 function createTemporaryPassword_() {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
-  let result = 'BS-'
+  let result = 'KB-'
   for (let index = 0; index < 16; index += 1) {
     result += alphabet.charAt(Math.floor(Math.random() * alphabet.length))
   }
@@ -91,7 +91,7 @@ function createSetupDocument_(temporaryPassword) {
     'Username: admin',
     'Password sementara: ' + temporaryPassword,
     '',
-    'Masuk ke aplikasi, buka Pengaturan, lalu immediately ganti password.',
+    'Masuk ke aplikasi, buka Pengaturan, lalu segera ganti password.',
     'Setelah password diganti, dokumen ini otomatis dipindahkan ke sampah.',
     '',
     'Waktu pembuatan: ' + nowIso_(),

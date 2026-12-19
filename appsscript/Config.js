@@ -36,9 +36,9 @@ const SHEET_SCHEMAS = Object.freeze({
 
 const ORDER_STATUS = Object.freeze({
   pendingPayment: 'MENUNGGU_PEMBAYARAN',
-  paid: 'DIBAYAR',
-  ordered: 'DISIAPKAN',
-  shipped: 'DIAMBIL',
+  paid: 'TERBAYAR',
+  ordered: 'DIPESAN',   // dipakai sebagai "Disiapkan"
+  shipped: 'DIKIRIM',  // legacy; alur self-service langsung ke SELESAI
   completed: 'SELESAI',
   cancelled: 'DIBATALKAN',
 })
