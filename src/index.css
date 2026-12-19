@@ -138,6 +138,7 @@ strong { font-weight: 800; }
 .hero__board-badge { padding: 7px 12px; border-radius: 999px; color: #7a5a12; background: #fff0bf; font-size: .66rem; font-weight: 900; letter-spacing: .12em; }
 .hero__board-dot { width: 10px; height: 10px; border-radius: 50%; background: #7ecba8; box-shadow: 0 0 0 5px #eaf7f1; }
 .hero__board-main { padding: 28px 22px; border-radius: 20px; background: linear-gradient(160deg, #2a9968 0%, #1f6f4e 100%); color: #f7fff9; text-align: center; }
+.hero__board-logo { width: 96px; height: 96px; object-fit: contain; display: block; margin: 0 auto 14px; border-radius: 18px; background: #fff; padding: 6px; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
 .hero__board-icon { display: grid; width: 58px; height: 58px; place-items: center; margin: 0 auto 14px; border-radius: 18px; background: rgba(255,255,255,.14); }
 .hero__board-icon svg { width: 30px; height: 30px; }
 .hero__board-main strong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 2.8rem; line-height: .95; letter-spacing: -.02em; }

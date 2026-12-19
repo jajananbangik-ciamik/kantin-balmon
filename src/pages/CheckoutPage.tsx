@@ -19,7 +19,6 @@ export function CheckoutPage() {
   const resolved = resolveCartLines(lines, products)
   const subtotal = cartSubtotal(resolved)
   const [customerName, setCustomerName] = useState('')
-  const [phone, setPhone] = useState('')
   const [notes, setNotes] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
@@ -58,7 +57,7 @@ export function CheckoutPage() {
         action: 'createOrder',
         requestKey: requestKey.current,
         customerName,
-        phone,
+        phone: '',
         address: 'Ambil sendiri di Kantin Balmon',
         notes,
         paymentMethod: 'QRIS',
@@ -82,10 +81,9 @@ export function CheckoutPage() {
         <div className="checkout-form-stack">
           <ErrorNotice message={error} />
           <section className="form-card">
-            <div className="form-card__heading"><span><UserRound aria-hidden="true" /></span><div><h2>Data pembeli</h2><p>Isi nama agar pesananmu mudah dikenali.</p></div></div>
+            <div className="form-card__heading"><span><UserRound aria-hidden="true" /></span><div><h2>Data pembeli</h2><p>Cukup isi nama agar pesananmu mudah dipanggil.</p></div></div>
             <div className="form-grid">
-              <label className="field"><span>Nama</span><input required autoComplete="name" value={customerName} onChange={(event) => setCustomerName(event.target.value)} placeholder="Nama kamu" /></label>
-              <label className="field"><span>Nomor WhatsApp <small>(opsional)</small></span><input autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="08xxxxxxxxxx" /></label>
+              <label className="field field--full"><span>Nama</span><input required autoComplete="name" value={customerName} onChange={(event) => setCustomerName(event.target.value)} placeholder="Nama kamu" /></label>
               <label className="field field--full"><span>Catatan <small>Opsional</small></span><textarea rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Contoh: pedas, tanpa sambal, dll" /></label>
             </div>
           </section>

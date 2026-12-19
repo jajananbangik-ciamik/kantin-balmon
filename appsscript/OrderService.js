@@ -283,14 +283,16 @@ function updateOrderStatus_(payload, actor) {
 
 function trackOrder_(payload) {
   const code = requireText_(payload.code, 'Nomor pesanan', 80).toUpperCase()
-  const phoneSuffix = requirePhoneSuffix_(payload.phoneSuffix)
+  const phoneSuffix = cleanText_(payload.phoneSuffix, 4).replace(/\D/g, '')
   const order = readRows_(SHEET_NAMES.orders).find((row) => String(row.code).toUpperCase() === code)
   if (!order) {
-    throw new Error('Pesanan tidak ditemukan atau data tidak cocok.')
+    throw new Error('Pesanan tidak ditemukan.')
   }
   const phoneDigits = String(order.phone || '').replace(/\D/g, '')
-  if (phoneDigits.slice(-4) !== phoneSuffix) {
-    throw new Error('Pesanan tidak ditemukan atau data tidak cocok.')
+  if (phoneDigits) {
+    if (phoneSuffix.length !== 4 || phoneDigits.slice(-4) !== phoneSuffix) {
+      throw new Error('Pesanan tidak ditemukan atau data tidak cocok.')
+    }
   }
   return { order: toPublicOrder_(order) }
 }

@@ -37,10 +37,10 @@ export function TrackOrderPage() {
 
   return (
     <div className="page-section container track-page">
-      <header className="page-heading"><p className="eyebrow">Status pesanan</p><h1>Cek pesanan</h1><p>Masukkan nomor pesanan dan 4 digit akhir nomor WhatsApp (jika diisi saat checkout).</p></header>
+      <header className="page-heading"><p className="eyebrow">Status pesanan</p><h1>Cek pesanan</h1><p>Masukkan nomor pesanan untuk melihat status. Jika dulu isi nomor WhatsApp, masukkan 4 digit akhirnya.</p></header>
       <form className="track-form" onSubmit={submit}>
         <label className="field"><span>Nomor pesanan</span><input required value={code} onChange={(event) => setCode(event.target.value.toUpperCase())} placeholder="KB-..." /></label>
-        <label className="field"><span>4 digit akhir WhatsApp</span><input inputMode="numeric" pattern="[0-9]{0,4}" maxLength={4} value={phoneSuffix} onChange={(event) => setPhoneSuffix(event.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="1234 (opsional)" /></label>
+        <label className="field"><span>4 digit akhir WhatsApp <small>opsional</small></span><input inputMode="numeric" pattern="[0-9]{0,4}" maxLength={4} value={phoneSuffix} onChange={(event) => setPhoneSuffix(event.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="Kosongkan jika tidak ada" /></label>
         <button className="button button--primary" type="submit" disabled={loading}>{loading ? 'Mencari...' : <><Search aria-hidden="true" /> Cek</>}</button>
       </form>
       <ErrorNotice message={error} />

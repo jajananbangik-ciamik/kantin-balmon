@@ -36,7 +36,7 @@ export function HomePage() {
                 <span className="hero__board-dot" />
               </div>
               <div className="hero__board-main">
-                <div className="hero__board-icon"><UtensilsCrossed /></div>
+                <img className="hero__board-logo" src="./logo-kantin-balmon.png" alt="" />
                 <strong>KANTIN</strong>
                 <strong className="hero__board-accent">BALMON</strong>
                 <p>ready to grab</p>
