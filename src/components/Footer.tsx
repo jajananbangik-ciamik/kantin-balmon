@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container site-footer__grid">
         <div>
           <Brand />
-          <p>{settings.slogan}. {settings.tagline}</p>
+          <p>{settings.tagline || 'Pertolongan Pertama Pada Kelaparan.'} Jajan gampang, ambil sendiri.</p>
         </div>
         <div>
           <h2>Menu</h2>
@@ -18,14 +18,14 @@ export function Footer() {
         </div>
         <div>
           <h2>Bantuan</h2>
-          <Link to="/lacak">Lacak pesanan</Link>
+          <Link to="/lacak">Cek pesanan</Link>
           <Link to="/checkout">Checkout</Link>
           {settings.storePhone && <a href={`https://wa.me/${settings.storePhone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> WhatsApp</a>}
         </div>
       </div>
       <div className="container site-footer__bottom">
-        <span>© {new Date().getFullYear()} KANTIN BALMON</span>
-        <span>Ambil sendiri, bayar pakai QRIS</span>
+        <span>(c) {new Date().getFullYear()} KANTIN BALMON</span>
+        <span>Ambil sendiri - Bayar QRIS</span>
       </div>
     </footer>
   )

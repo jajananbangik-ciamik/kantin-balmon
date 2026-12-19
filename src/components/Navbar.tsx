@@ -31,7 +31,7 @@ export function Navbar() {
               {categories.map((category) => <Link key={category.id} to={`/menu/${category.slug}`}>{category.name}</Link>)}
             </div>
           </div>
-          <NavLink to="/lacak">Lacak Pesanan</NavLink>
+          <NavLink to="/lacak">Cek Pesanan</NavLink>
         </nav>
         <div className="site-header__actions">
           <button className="cart-button" type="button" onClick={openCart} aria-label={`Buka keranjang, ${count} item`}>
@@ -49,7 +49,7 @@ export function Navbar() {
           <NavLink to="/" end><PackageSearch aria-hidden="true" /> Beranda</NavLink>
           <p>Menu utama</p>
           {categories.map((category) => <NavLink key={category.id} to={`/menu/${category.slug}`}>{category.name}</NavLink>)}
-          <NavLink to="/lacak">Lacak Pesanan</NavLink>
+          <NavLink to="/lacak">Cek Pesanan</NavLink>
         </nav>
       )}
     </header>
