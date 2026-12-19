@@ -75,7 +75,7 @@ export function CheckoutPage() {
   return (
     <div className="page-section container">
       <Link className="back-link" to="/"><ArrowLeft aria-hidden="true" /> Lanjut belanja</Link>
-      <header className="page-heading page-heading--checkout"><p className="eyebrow">Langkah terakhir</p><h1>Checkout</h1><p>Sistem self-service: ambil sendiri barangmu di rak, lalu bayar lewat QRIS.</p></header>
+      <header className="page-heading page-heading--checkout"><p className="eyebrow">Langkah terakhir</p><h1>Checkout</h1><p>Sistem self-service: ambil sendiri barangmu di rak, bayar QRIS, selesai.</p></header>
       <form className="checkout-layout" onSubmit={submit}>
         <div className="checkout-form-stack">
           <ErrorNotice message={error} />
@@ -111,8 +111,8 @@ export function CheckoutPage() {
           </div>
           <div className="summary-row summary-row--total"><span>Total</span><strong>{formatRupiah(subtotal)}</strong></div>
           <button className="button button--soft button--full" type="button" onClick={() => void copyTotal()}><Copy aria-hidden="true" /> {copied ? 'Total disalin' : 'Salin total'}</button>
-          <button className="button button--primary button--full" type="submit" disabled={submitting}>{submitting ? 'Memproses...' : 'Buat pesanan'}</button>
-          <small className="order-summary__note">Setelah bayar, tunjukkan halaman pesanan ke petugas.</small>
+          <button className="button button--primary button--full" type="submit" disabled={submitting}>{submitting ? 'Memproses...' : 'Selesaikan pesanan'}</button>
+          <small className="order-summary__note">Setelah checkout, pesanan langsung tercatat. Bayar via QRIS lalu ambil pesananmu.</small>
         </aside>
       </form>
     </div>

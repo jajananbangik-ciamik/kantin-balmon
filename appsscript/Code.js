@@ -73,6 +73,9 @@ function doPost(event) {
     if (action === 'updateOrderStatus') {
       return jsonResponse_({ ok: true, data: updateOrderStatus_(body, session.username) })
     }
+    if (action === 'deleteOrder') {
+      return jsonResponse_({ ok: true, data: deleteOrder_(body, session.username) })
+    }
     if (action === 'adminDashboard') {
       return jsonResponse_({ ok: true, data: getAdminDashboard_() })
     }

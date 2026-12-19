@@ -39,9 +39,9 @@ export function OrderSuccessPage() {
     <div className="page-section container order-success">
       <section className="success-card">
         <span className="success-card__icon"><CheckCircle2 aria-hidden="true" /></span>
-        <p className="eyebrow">Pesanan berhasil dibuat</p>
+        <p className="eyebrow">Pesanan selesai</p>
         <h1>Ambil & bayar di kantin</h1>
-        <p>Ambil sendiri barangmu sesuai daftar, lalu bayar lewat QRIS. Tunjukkan nomor pesanan ini ke petugas bila perlu.</p>
+        <p>Pesananmu sudah tercatat. Ambil sendiri barangmu lalu bayar lewat QRIS.</p>
         <div className="order-code"><span><small>Nomor pesanan</small><strong>{order.code}</strong></span><button className="icon-button" type="button" onClick={() => void copyCode()} aria-label="Salin nomor pesanan"><Copy aria-hidden="true" /></button></div>
         {copied && <small className="success-card__copied">Nomor pesanan disalin.</small>}
         <div className="success-total"><span>Total pembayaran</span><strong>{formatRupiah(order.total)}</strong></div>

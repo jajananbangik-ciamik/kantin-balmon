@@ -39,15 +39,15 @@ function createOrder_(payload) {
       subtotal,
       shipping: 0,
       total: subtotal,
-      status: ORDER_STATUS.pendingPayment,
+      status: ORDER_STATUS.completed,
       stockDeducted: resolvedItems.some((item) => item.stockTracked),
       courier: '',
       trackingNumber: '',
       adminNotes: '',
-      paidAt: '',
+      paidAt: createdAt,
       orderedAt: '',
       shippedAt: '',
-      completedAt: '',
+      completedAt: createdAt,
       cancelledAt: '',
       updatedAt: createdAt,
     }
@@ -69,8 +69,8 @@ function createOrder_(payload) {
       id: newId_('hst'),
       orderId,
       fromStatus: '',
-      toStatus: ORDER_STATUS.pendingPayment,
-      note: 'Pesanan dibuat dan menunggu pembayaran.',
+      toStatus: ORDER_STATUS.completed,
+      note: 'Pesanan self-service selesai (checkout & bayar QRIS).',
       actor: 'CUSTOMER',
       createdAt,
     }])
@@ -281,6 +281,28 @@ function updateOrderStatus_(payload, actor) {
   }
 }
 
+
+function deleteOrder_(payload, actor) {
+  const orderId = requireText_(payload.id, 'Pesanan', 100)
+  const lock = LockService.getScriptLock()
+  lock.waitLock(30000)
+  try {
+    const order = findRowById_(SHEET_NAMES.orders, orderId)
+    if (!order) {
+      throw new Error('Pesanan tidak ditemukan.')
+    }
+    const details = readRows_(SHEET_NAMES.orderDetails).filter((detail) => String(detail.orderId) === orderId)
+    if (String(order.status) !== ORDER_STATUS.cancelled && asBoolean_(order.stockDeducted)) {
+      restoreStock_(details)
+    }
+    deleteRowsByColumn_(SHEET_NAMES.orderDetails, 'orderId', orderId)
+    deleteRowsByColumn_(SHEET_NAMES.statusHistory, 'orderId', orderId)
+    deleteRowById_(SHEET_NAMES.orders, orderId)
+    return { ok: true, id: orderId, deletedBy: cleanText_(actor, 120) || 'ADMIN' }
+  } finally {
+    lock.releaseLock()
+  }
+}
 function trackOrder_(payload) {
   const code = requireText_(payload.code, 'Nomor pesanan', 80).toUpperCase()
   const phoneSuffix = cleanText_(payload.phoneSuffix, 4).replace(/\D/g, '')

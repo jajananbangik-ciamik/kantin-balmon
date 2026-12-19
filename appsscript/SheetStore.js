@@ -119,6 +119,18 @@ function upsertRow_(name, id, values) {
   return next
 }
 
+
+function deleteRowById_(name, id) {
+  const sheet = ensureSheet_(name)
+  const data = sheet.getDataRange().getValues()
+  for (let row = data.length - 1; row >= 1; row -= 1) {
+    if (String(data[row][0]) === String(id)) {
+      sheet.deleteRow(row + 1)
+      return true
+    }
+  }
+  return false
+}
 function deleteRowsByColumn_(name, column, value) {
   const sheet = ensureSheet_(name)
   const rows = readRows_(name).filter((row) => String(row[column]) !== String(value))

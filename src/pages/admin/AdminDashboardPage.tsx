@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Banknote, CheckCircle2, Clock3, PackageCheck, RefreshCw, ShoppingBag } from 'lucide-react'
+import { ArrowRight, Banknote, CheckCircle2, RefreshCw, ShoppingBag } from 'lucide-react'
 import { ErrorNotice } from '../../components/ErrorNotice'
 import { LoadingScreen } from '../../components/Loading'
 import { StatusBadge } from '../../components/StatusBadge'
@@ -35,15 +35,12 @@ export function AdminDashboardPage() {
   const stats = data?.stats
   return (
     <div className="admin-page">
-      <header className="admin-page__header"><div><p className="eyebrow">Hari ini</p><h1>Ringkasan kantin</h1><p>Pantau pesanan masuk, verifikasi pembayaran QRIS, dan pesanan yang sudah diambil.</p></div><button className="button button--soft" type="button" onClick={() => void load()}><RefreshCw aria-hidden="true" /> Perbarui</button></header>
+      <header className="admin-page__header"><div><p className="eyebrow">Hari ini</p><h1>Ringkasan kantin</h1><p>Pantau pesanan self-service yang masuk hari ini.</p></div><button className="button button--soft" type="button" onClick={() => void load()}><RefreshCw aria-hidden="true" /> Perbarui</button></header>
       <ErrorNotice message={error} />
       {stats && <div className="admin-stat-grid">
-        <article><span className="admin-stat__icon admin-stat__icon--yellow"><Clock3 aria-hidden="true" /></span><div><small>Menunggu bayar</small><strong>{stats.pendingPayment}</strong><p>belum dibayar</p></div></article>
-        <article><span className="admin-stat__icon admin-stat__icon--blue"><Banknote aria-hidden="true" /></span><div><small>Sudah dibayar</small><strong>{stats.paid}</strong><p>perlu dicek</p></div></article>
-        <article><span className="admin-stat__icon admin-stat__icon--purple"><PackageCheck aria-hidden="true" /></span><div><small>Disiapkan</small><strong>{stats.processing}</strong><p>menunggu diambil</p></div></article>
-        <article><span className="admin-stat__icon admin-stat__icon--green"><CheckCircle2 aria-hidden="true" /></span><div><small>Selesai</small><strong>{stats.completed}</strong><p>sudah diambil</p></div></article>
+        <article><span className="admin-stat__icon admin-stat__icon--green"><CheckCircle2 aria-hidden="true" /></span><div><small>Pesanan selesai</small><strong>{stats.completed}</strong><p>total selesai</p></div></article>
         <article><span className="admin-stat__icon admin-stat__icon--pink"><ShoppingBag aria-hidden="true" /></span><div><small>Pesanan hari ini</small><strong>{stats.todayOrders}</strong><p>masuk hari ini</p></div></article>
-        <article><span className="admin-stat__icon admin-stat__icon--mint"><Banknote aria-hidden="true" /></span><div><small>Omzet terverifikasi</small><strong>{formatRupiah(stats.todayRevenue)}</strong><p>pembayaran terverifikasi</p></div></article>
+        <article><span className="admin-stat__icon admin-stat__icon--mint"><Banknote aria-hidden="true" /></span><div><small>Total hari ini</small><strong>{formatRupiah(stats.todayRevenue)}</strong><p>nilai pesanan hari ini</p></div></article>
       </div>}
       <section className="admin-panel">
         <div className="admin-panel__heading"><div><h2>Pesanan terbaru</h2><p>Pesanan terakhir yang masuk.</p></div><Link className="button button--small" to="/admin/pesanan">Semua pesanan <ArrowRight aria-hidden="true" /></Link></div>
