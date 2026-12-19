@@ -25,8 +25,7 @@ export function CheckoutPage() {
   const [copied, setCopied] = useState(false)
   useDocumentTitle('Checkout')
 
-  const qrisImageUrl = settings.qrisImageUrl || './qris.jpg'
-  const qrisReady = Boolean(qrisImageUrl)
+  const qrisImageUrl = './qris.jpg'
 
   if (!resolved.length) {
     return (
@@ -89,7 +88,7 @@ export function CheckoutPage() {
 
           <section className="form-card">
             <div className="form-card__heading"><span><QrCode aria-hidden="true" /></span><div><h2>Bayar pakai QRIS</h2><p>{settings.paymentInstructions || 'Scan QRIS, bayar sesuai total, lalu ambil pesananmu.'}</p></div></div>
-            <img className="qris-image" src={qrisImageUrl} alt="Kode QRIS Kantin Balmon" />
+            <img className="qris-image" src="./qris.jpg?v=20261219" alt="Kode QRIS Kantin Balmon" />
             <div className="shipping-note"><QrCode aria-hidden="true" /><span><strong>Self service</strong>Ambil sendiri barang di Kantin Balmon, lalu bayar via QRIS.</span></div>
           </section>
         </div>
