@@ -23,7 +23,7 @@ const fallbackCatalog: CatalogData = {
     tagline: 'Ambil sendiri, bayar pakai QRIS',
     storePhone: '',
     paymentInstructions: 'Scan QRIS, bayar sesuai total, lalu tunjukkan bukti pembayaran ke petugas kantin.',
-    qrisImageUrl: '',
+    qrisImageUrl: './qris.jpg',
     bankAccounts: [],
     bankName: '',
     bankAccountNumber: '',

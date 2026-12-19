@@ -25,7 +25,8 @@ export function CheckoutPage() {
   const [copied, setCopied] = useState(false)
   useDocumentTitle('Checkout')
 
-  const qrisReady = Boolean(settings.qrisImageUrl)
+  const qrisImageUrl = settings.qrisImageUrl || './qris.jpg'
+  const qrisReady = Boolean(qrisImageUrl)
 
   if (!resolved.length) {
     return (
@@ -48,9 +49,7 @@ export function CheckoutPage() {
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     setError('')
-    if (!qrisReady) {
-      setError('QRIS belum dikonfigurasi admin. Silakan bayar langsung di kasir.')
-    }
+    // QRIS default tersedia dari aset lokal.
     setSubmitting(true)
     try {
       const result = await apiPost<{ order: PublicOrder }>({
@@ -90,7 +89,7 @@ export function CheckoutPage() {
 
           <section className="form-card">
             <div className="form-card__heading"><span><QrCode aria-hidden="true" /></span><div><h2>Bayar pakai QRIS</h2><p>{settings.paymentInstructions || 'Scan QRIS, bayar sesuai total, lalu ambil pesananmu.'}</p></div></div>
-            {qrisReady ? <img className="qris-image" src={settings.qrisImageUrl} alt="Kode QRIS Kantin Balmon" /> : <p className="muted">QRIS belum diatur admin. Tunjukkan pesanan ini ke petugas.</p>}
+            <img className="qris-image" src={qrisImageUrl} alt="Kode QRIS Kantin Balmon" />
             <div className="shipping-note"><QrCode aria-hidden="true" /><span><strong>Self service</strong>Ambil sendiri barang di Kantin Balmon, lalu bayar via QRIS.</span></div>
           </section>
         </div>

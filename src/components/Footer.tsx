@@ -18,7 +18,6 @@ export function Footer() {
         </div>
         <div>
           <h2>Bantuan</h2>
-          <Link to="/lacak">Cek pesanan</Link>
           <Link to="/checkout">Checkout</Link>
           {settings.storePhone && <a href={`https://wa.me/${settings.storePhone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> WhatsApp</a>}
         </div>

@@ -50,7 +50,7 @@ export function OrderSuccessPage() {
 
       <section className="payment-detail-card">
         <div className="payment-detail-card__heading"><QrCode aria-hidden="true" /><div><h2>Bayar dengan QRIS</h2><p>{settings.paymentInstructions || 'Scan QRIS lalu bayar sesuai total.'}</p></div></div>
-        {settings.qrisImageUrl ? <img className="qris-image" src={settings.qrisImageUrl} alt="Kode QRIS Kantin Balmon" /> : <p className="muted">QRIS belum diatur. Bayar langsung ke petugas.</p>}
+        <img className="qris-image" src={settings.qrisImageUrl || './qris.jpg'} alt="Kode QRIS Kantin Balmon" />
         <div className="shipping-note"><QrCode aria-hidden="true" /><span><strong>Self service</strong>Ambil sendiri pesananmu di Kantin Balmon.</span></div>
       </section>
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, QrCode, ShoppingBag, Sparkles, Timer, UtensilsCrossed, Wallet } from 'lucide-react'
+import { QrCode, ShoppingBag, Sparkles, Timer, UtensilsCrossed, Wallet, ArrowRight } from 'lucide-react'
 import { ErrorNotice } from '../components/ErrorNotice'
 import { ProductCard } from '../components/ProductCard'
 import { useCatalog } from '../context/CatalogContext'
@@ -19,10 +19,6 @@ export function HomePage() {
             <h1>Ambil sendiri, <span>makan enak</span> tanpa antre.</h1>
             <p className="hero__tagline">{settings.tagline || 'Pertolongan Pertama Pada Kelaparan'}</p>
             <p className="hero__description">Pilih jajanan favoritmu yang tersedia di rak Kantin Balmon, bayar pakai QRIS, lalu nikmati. Praktis buat hari sibuk.</p>
-            <div className="hero__actions">
-              <a className="button button--primary button--large" href="#menu-favorit">Lihat menu <ArrowRight aria-hidden="true" /></a>
-              <Link className="button button--soft button--large" to="/lacak">Cek pesanan</Link>
-            </div>
             <div className="hero__steps">
               <span><ShoppingBag aria-hidden="true" /> Pilih di rak</span>
               <span><QrCode aria-hidden="true" /> Scan QRIS</span>
