@@ -23,12 +23,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
-      - run: npm install
+      - run: npm ci
 
-      - run: npm run update-images
-
-      - run: npm run build
+      - name: Build
+        run: npm run build
+        env:
+          VITE_KANTIN_BALMON_API_URL: ${{ vars.VITE_KANTIN_BALMON_API_URL || 'https://script.google.com/macros/s/AKfycbzLCK-lpH4CzhYM7wHqpWaylbRcl2dFCKlyjaXK8WaUZJDWVfu8INu8bWhUHoXeuSMCNw/exec' }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
